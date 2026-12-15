@@ -295,7 +295,7 @@ export const apps: App[] = [
       },
     ],
     privacy: {
-      lastUpdated: "June 2026",
+      lastUpdated: "December 2026",
       intro:
         'This privacy policy explains how Sopora: Sleep Journal ("Sopora", "the app") collects, uses, and protects your information. Sopora is published by Pretty Toolkit.',
       sections: [
@@ -322,7 +322,7 @@ export const apps: App[] = [
         {
           heading: "Data Collection",
           content:
-            '<p>Sopora does not collect personally identifiable information such as your name, email address, phone number, precise location, or Apple ID. The app may collect limited anonymous data to help us understand and improve the experience:</p><ul><li><strong>Product Interaction</strong> — Anonymous usage events such as onboarding progress, entries logged or edited, reminder settings changed, exports started, and premium screens viewed. These events contain no personal journal content.</li><li><strong>Device Identifier</strong> — An anonymous identifier used to distinguish unique app installations. This identifier is not linked to your Apple ID, name, or contact information.</li><li><strong>Purchase History</strong> — Subscription status is checked via Apple StoreKit to unlock premium features. We do not see your payment details.</li><li><strong>Crash Data</strong> — Basic crash and performance diagnostics to help us fix bugs and improve reliability.</li></ul><p>None of this data is linked to your identity. Your sleep entries, notes, factor labels, and reminder details stay on your device.</p>',
+            '<p>Sopora does not collect personally identifiable information such as your name, email address, phone number, precise location, or Apple ID. The app may collect limited anonymous data to help us understand and improve the experience:</p><ul><li><strong>Product Interaction</strong> — Anonymous usage events such as onboarding progress and the choices you make there (for example, what brought you to Sopora), entries logged or edited, reminder settings changed, exports started, and premium screens viewed. These events contain no personal journal content.</li><li><strong>Device Identifier</strong> — An anonymous identifier used to distinguish unique app installations. This identifier is not linked to your Apple ID, name, or contact information.</li><li><strong>Purchase History</strong> — Subscription status is checked via Apple StoreKit to unlock premium features. We do not see your payment details.</li><li><strong>Crash Data</strong> — Basic crash and performance diagnostics to help us fix bugs and improve reliability.</li></ul><p>None of this data is linked to your identity. Your sleep entries, notes, factor labels, and reminder details stay on your device.</p>',
         },
         {
           heading: "Subscriptions & Payments",
