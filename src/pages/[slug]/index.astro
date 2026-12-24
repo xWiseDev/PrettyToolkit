@@ -4,7 +4,7 @@ import AppCard from '../../components/AppCard.astro';
 import AppStoreBadge from '../../components/AppStoreBadge.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import PlaceholderCard from '../../components/PlaceholderCard.astro';
-import { apps } from '../../data/apps';
+import { apps, type Category } from '../../data/apps';
 import {
   categoryLabels,
   defaultLocale,
@@ -54,13 +54,21 @@ const crossPromoApps = localizedApps
   .slice(0, 3);
 const placeholderCount = Math.max(0, 3 - crossPromoApps.length);
 const heroScreenshots = localizedApp.screenshots.slice(0, 2);
+const schemaCategories: Record<Category, string> = {
+  scanning: "UtilitiesApplication",
+  productivity: "BusinessApplication",
+  wellness: "HealthApplication",
+  lifestyle: "LifestyleApplication",
+  "daily-tools": "UtilitiesApplication",
+};
+const applicationCategory = schemaCategories[localizedApp.category];
 
 const softwareApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": localizedApp.name,
   "description": localizedApp.description,
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": applicationCategory,
   "applicationSubCategory": categoryName,
   "operatingSystem": "iOS",
   "url": pageUrl,
@@ -72,19 +80,12 @@ const softwareApplicationSchema = {
   },
   "keywords": appKeywords.join(", "),
   "featureList": localizedApp.features.map((feature) => feature.title),
-  "isAccessibleForFree": localizedApp.status === "live",
   "inLanguage": locale,
   ...(privacyUrl ? { "privacyPolicy": privacyUrl } : {}),
   ...(localizedApp.status === "live" && localizedApp.appStoreUrl ? {
     "downloadUrl": localizedApp.appStoreUrl,
     "installUrl": localizedApp.appStoreUrl,
     "sameAs": [localizedApp.appStoreUrl],
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-    },
   } : {}),
 };
 
@@ -122,7 +123,7 @@ const webPageSchema = {
   "about": {
     "@type": "SoftwareApplication",
     "name": localizedApp.name,
-    "applicationCategory": "UtilitiesApplication",
+    "applicationCategory": applicationCategory,
     "operatingSystem": "iOS",
   },
 };

@@ -208,7 +208,7 @@ export const apps: App[] = [
     name: "Sopora",
     tagline: "Log the night. Learn what helps.",
     description:
-      "The sleep diary you keep yourself, in about ten seconds a morning. Write down when you slept, how rested you felt, every time you woke, and what was in play the day before, then let your own nights show you which ones are working. No microphone, no watch, no account.",
+      "The sleep diary you keep yourself, so your nights stop being a blur. Write down when you slept, how rested you felt, every time you woke, and what was in play the day before, then let your own nights show you which ones are working. No microphone, no watch, no account.",
     category: "wellness",
     icon: "/icons/sopora.png",
     appStoreUrl: "https://apps.apple.com/us/app/sleep-diary-journal-sopora/id6778006318",
@@ -216,7 +216,7 @@ export const apps: App[] = [
     features: [
       {
         icon: "history",
-        title: "Ten seconds, then your morning",
+        title: "Last night, kept while it is fresh",
         description:
           "Bed time, wake time, and how rested you felt is a complete entry. A Home Screen widget opens straight into logging, morning and bedtime reminders keep the habit alive, and the streak forgives one missed morning a week so a rough night never wipes out what you built.",
       },
@@ -266,7 +266,7 @@ export const apps: App[] = [
       {
         question: "What is Sopora?",
         answer:
-          "Sopora is a manual sleep journal for iPhone. You write down last night yourself in about ten seconds: bed time, wake time, how rested you felt, any wake-ups, plus factor tags like caffeine or stress and a note or a dream if you want one. Sopora turns those entries into a trends chart, a month calendar, and a weekly sleep report, so you can see which nights work for you and what tends to show up beside the bad ones. Nothing is recorded or predicted. There is no microphone and no account, it works offline, and every night stays editable.",
+          "Sopora is a manual sleep journal for iPhone. You write down last night yourself while it is fresh: bed time, wake time, how rested you felt, any wake-ups, plus factor tags like caffeine or stress and a note or a dream if you want one. Sopora turns those entries into a trends chart, a month calendar, and a weekly sleep report, so you can see which nights work for you and what tends to show up beside the bad ones. Nothing is recorded or predicted. There is no microphone and no account, it works offline, and every night stays editable.",
       },
       {
         question: "Does Sopora track my sleep automatically?",
