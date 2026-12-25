@@ -5,6 +5,7 @@ import AppStoreBadge from '../../components/AppStoreBadge.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import PlaceholderCard from '../../components/PlaceholderCard.astro';
 import { apps, type Category } from '../../data/apps';
+import { appFacts } from '../../data/facts';
 import {
   categoryLabels,
   defaultLocale,
@@ -53,6 +54,8 @@ const crossPromoApps = localizedApps
   .sort((a, b) => a.order - b.order)
   .slice(0, 3);
 const placeholderCount = Math.max(0, 3 - crossPromoApps.length);
+// Fact sheets exist in English only.
+const facts = locale === 'en' ? appFacts.find((item) => item.slug === localizedApp.slug) : undefined;
 const heroScreenshots = localizedApp.screenshots.slice(0, 2);
 const schemaCategories: Record<Category, string> = {
   scanning: "UtilitiesApplication",
@@ -212,6 +215,9 @@ const webPageSchema = {
           <h3>{privacyFaq.question}</h3>
           <p>{privacyFaq.answer}</p>
         </div>
+      )}
+      {facts && (
+        <p class="facts-link"><a href={`/${localizedApp.slug}/facts/`}>{facts.linkLabel}</a></p>
       )}
     </div>
   </section>
@@ -534,6 +540,19 @@ const webPageSchema = {
     background: color-mix(in srgb, var(--dusty-rose) 9%, transparent);
     border-radius: 18px;
     padding: 24px 28px;
+  }
+
+  .facts-link {
+    margin: 28px 0 0;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+  }
+  .facts-link a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-accent);
+    text-underline-offset: 4px;
   }
 
   /* ===== GALLERY ===== */

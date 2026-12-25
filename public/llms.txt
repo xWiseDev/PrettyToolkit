@@ -14,6 +14,11 @@
 - [Postivo](https://prettytoolkit.com/postivo/): An intermittent fasting timer for iPhone with schedules such as 16:8 or your own window, an approximate stage timeline, and weight and water logs. It works offline with no account. [App Store](https://apps.apple.com/us/app/fasting-tracker-postivo/id6793500931)
 - [Balanza](https://prettytoolkit.com/balanza/): A BMI calculator and weight tracker for iPhone: you enter height and weight to see your BMI, then follow your trend and the distance to your goal weight. No account. [App Store](https://apps.apple.com/us/app/bmi-calculator-balanza/id6794432114)
 
+## Facts
+
+- [Sopora facts](https://prettytoolkit.com/sopora/facts/): What it does, what it does not do, Premium, privacy and common questions
+- [Esynit facts](https://prettytoolkit.com/esynit/facts/): What it does, what it does not do, subscription, privacy and common questions
+
 ## More
 
 - [About](https://prettytoolkit.com/about/)

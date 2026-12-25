@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppStoreBadge from '../../components/AppStoreBadge.astro';
+import { apps, type Category } from '../../data/apps';
+import { appFacts, factsUpdated, supportEmail } from '../../data/facts';
+import { localizedAppPath, localizedPrivacyPath } from '../../i18n';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  appFacts.map((facts) => ({
+    params: { slug: facts.slug },
+    props: { facts, app: apps.find((app) => app.slug === facts.slug)! },
+  }));
+
+const { app, facts } = Astro.props;
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://prettytoolkit.com';
+const pagePath = `/${app.slug}/facts/`;
+const pageUrl = new URL(pagePath, siteUrl).toString();
+const appUrl = new URL(`/${app.slug}/`, siteUrl).toString();
+const privacyPath = `${localizedPrivacyPath('en', app.slug)}/`;
+// English only: the language picker goes to the translated app page instead of a page that does not exist.
+const alternatePaths = {
+  en: pagePath,
+  fr: localizedAppPath('fr', app.slug),
+  es: localizedAppPath('es', app.slug),
+  de: localizedAppPath('de', app.slug),
+};
+const schemaCategories: Record<Category, string> = {
+  scanning: "UtilitiesApplication",
+  productivity: "BusinessApplication",
+  wellness: "HealthApplication",
+  lifestyle: "LifestyleApplication",
+  "daily-tools": "UtilitiesApplication",
+};
+
+const softwareApplicationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": app.name,
+  "description": facts.summary,
+  "applicationCategory": schemaCategories[app.category],
+  "operatingSystem": "iOS",
+  "softwareVersion": facts.version,
+  "url": appUrl,
+  "image": new URL(app.icon, siteUrl).toString(),
+  "downloadUrl": app.appStoreUrl,
+  "featureList": facts.does.map((item) => `${item.title}: ${item.text}`),
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pretty Toolkit",
+    "url": siteUrl,
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": pageUrl,
+  "inLanguage": "en",
+  "dateModified": factsUpdated.iso,
+  "mainEntity": facts.faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Pretty Toolkit", "item": new URL('/', siteUrl).toString() },
+    { "@type": "ListItem", "position": 2, "name": app.name, "item": appUrl },
+    { "@type": "ListItem", "position": 3, "name": `${app.name} facts`, "item": pageUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={facts.title}
+  description={facts.metaDescription}
+  canonicalUrl={pageUrl}
+  canonicalPath={pagePath}
+  alternatePaths={alternatePaths}
+  hreflangLocales={['en']}
+>
+  <article class="facts-page">
+    <header class="facts-header">
+      <img class="facts-icon" src={app.icon} alt={`${app.name} app icon`} width="72" height="72" />
+      <h1>{app.name}: the facts</h1>
+      <p class="facts-summary">{facts.summary}</p>
+      <p class="facts-updated">
+        Last updated: <time datetime={factsUpdated.iso}>{factsUpdated.label}</time>. Written for version {facts.version}.
+      </p>
+      <AppStoreBadge href={facts.storeUrl} />
+      <p class="facts-note">{facts.disclaimer}</p>
+    </header>
+
+    <section>
+      <h2>Who it is for</h2>
+      <ul>{facts.audience.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2>What you can do with {app.name}</h2>
+      <ul>
+        {facts.does.map((item) => <li><strong>{item.title}.</strong> {item.text}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2>What {app.name} does not do</h2>
+      <ul>{facts.doesNot.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2>Price and plans</h2>
+      {facts.price.map((item) => <p>{item}</p>)}
+    </section>
+
+    <section>
+      <h2>Devices and languages</h2>
+      <p>{facts.devices}</p>
+      <p>{facts.languages}</p>
+    </section>
+
+    {facts.connection.length > 0 && (
+      <section>
+        <h2>When you need a connection</h2>
+        {facts.connection.map((item) => <p>{item}</p>)}
+      </section>
+    )}
+
+    <section>
+      <h2>Privacy</h2>
+      <ul>{facts.privacy.map((item) => <li>{item}</li>)}</ul>
+      <p>Read the full <a href={privacyPath}>{app.name} privacy policy</a>.</p>
+    </section>
+
+    <section>
+      <h2>Questions people ask</h2>
+      {facts.faqs.map((faq) => (
+        <div class="facts-question">
+          <h3>{faq.question}</h3>
+          <p>{faq.answer}</p>
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2>Support</h2>
+      <p>
+        Write to <a href={`mailto:${supportEmail}?subject=${app.name}%20support`}>{supportEmail}</a>
+        or visit the <a href="/support/">support page</a>.
+        More about the app: <a href={`/${app.slug}/`}>{app.name}</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<style>
+  .facts-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 96px 24px 140px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .facts-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .facts-page h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 20px;
+  }
+  .facts-summary {
+    font-size: 1.1875rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .facts-updated {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .facts-page .facts-note {
+    margin: 28px 0 0;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--dusty-rose) 10%, transparent);
+  }
+  .facts-page section {
+    margin-top: 56px;
+  }
+  .facts-page h2 {
+    font-size: clamp(1.5rem, 3.5vw, 1.875rem);
+    margin-bottom: 16px;
+  }
+  .facts-page h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .facts-page section p,
+  .facts-page li,
+  .facts-note {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+  .facts-page section p {
+    margin-bottom: 12px;
+  }
+  .facts-page ul {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+  .facts-page li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+  }
+  .facts-page li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--text-accent);
+  }
+  .facts-page strong {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .facts-question {
+    margin-bottom: 24px;
+  }
+  .facts-page section a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-accent);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 768px) {
+    .facts-page { padding: 64px 24px 100px; }
+  }
+</style>

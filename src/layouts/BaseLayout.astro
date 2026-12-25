@@ -12,6 +12,8 @@ interface Props {
   canonicalPath?: string;
   locale?: Locale;
   alternatePaths?: Record<Locale, string>;
+  /** Locales this page really exists in; only these get an hreflang link. */
+  hreflangLocales?: readonly Locale[];
 }
 
 const {
@@ -22,13 +24,14 @@ const {
   canonicalPath = Astro.url.pathname,
   locale = defaultLocale,
   alternatePaths = localizedAlternates(canonicalPath),
+  hreflangLocales = locales,
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://prettytoolkit.com';
 const canonical = canonicalUrl || new URL(alternatePaths[locale] || canonicalPath, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 const copy = ui[locale];
-const alternateUrls = locales.map((alternateLocale) => ({
+const alternateUrls = hreflangLocales.map((alternateLocale) => ({
   locale: alternateLocale,
   href: new URL(alternatePaths[alternateLocale], siteUrl).toString(),
 }));

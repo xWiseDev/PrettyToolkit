@@ -18,6 +18,9 @@ export default defineConfig({
           item.priority = 0.9;
         } else if (item.url.endsWith('/support/') || item.url.endsWith('/about/')) {
           item.priority = 0.7;
+        } else if (item.url.endsWith('/facts/')) {
+          item.priority = 0.7;
+          item.lastmod = new Date('2026-12-25').toISOString();
         } else {
           item.priority = 0.5;
         }
