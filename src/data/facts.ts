@@ -96,7 +96,7 @@ export const appFacts: AppFacts[] = [
     ],
     price: [
       "Sopora offers weekly and yearly subscriptions through the App Store. The App Store page shows the current price in your country.",
-      "Premium covers \"Your doctor report\", the full Stats, weekly reports after the first one, export as CSV or JSON, the bedtime reminder and the dream library.",
+      "Premium covers \"Your doctor report\", the full Stats, weekly reports, export as CSV or JSON, the bedtime reminder and the dream library.",
     ],
     languages: "More than 30 languages.",
     devices: "iPhone. There is no iPad, Apple Watch or Android app.",
