@@ -1109,7 +1109,7 @@ export const apps: App[] = [
       {
         question: "Is Postivo private?",
         answer:
-          "Yes. Your fasts, weight, and water logs stay on your device. Postivo has no account. The app records only anonymous usage statistics (like which screens are used) that are never linked to you and never include your health data. Optional backups go to your own iCloud Drive or a file you choose — never to Pretty Toolkit servers.",
+          "Yes. Your fasting history, weight, and water logs are stored on your device, and Postivo has no account. The app sends only anonymous usage statistics, such as which features are used and that a fast was started or ended, never your weight or water entries. Optional backups go to your own iCloud Drive or a file you choose, never to Pretty Toolkit servers.",
       },
       {
         question: "Does Postivo work with Apple Health?",
@@ -1123,24 +1123,24 @@ export const apps: App[] = [
       },
     ],
     privacy: {
-      lastUpdated: "July 2026",
+      lastUpdated: "December 2026",
       intro:
-        'This privacy policy explains how Postivo ("Postivo", "the app") handles your information. Postivo is published by Pretty Toolkit. The short version: everything you record stays on your device, and the only thing we ever see is anonymous usage statistics that cannot be linked to you.',
+        'This privacy policy explains how Postivo ("Postivo", "the app") handles your information. Postivo is published by Pretty Toolkit. The short version: the fasts, weight, water, and readings you save are stored on your device, not on our servers, and what we see is anonymous usage statistics, such as which features are used and that a fast was started or ended.',
       sections: [
         {
           heading: "Fasting and Health Data",
           content:
-            "<p>Your fasts, fasting schedules, weight entries, water logs, and glucose or ketone readings are stored locally on your device using on-device storage. Postivo does not upload this data to Pretty Toolkit servers, we do not have access to it, and there is no account or sign-in.</p>",
+            "<p>Your fasting history, weight entries, water logs, and glucose or ketone readings are stored locally on your device using on-device storage. Postivo does not upload these records to Pretty Toolkit servers, we do not have access to them, and there is no account or sign-in. What we do receive is listed under Anonymous Usage Analytics below.</p>",
         },
         {
           heading: "Onboarding Answers",
           content:
-            "<p>During setup, Postivo may ask optional questions — such as your usual meal times, your motivation, or your first name — to suggest a fasting schedule and personalize the app. Answers are optional, stored only on your device, and never uploaded. The name field exists purely for greetings inside the app.</p>",
+            "<p>During setup, Postivo may ask optional questions, such as your usual meal times, your motivation, or your first name, to suggest a fasting schedule and personalize the app. Your name, meal times, height, and weight are stored on your device and never sent to us. Choices such as your goal or fasting plan may be included in anonymous usage statistics, as described below. The name field exists purely for greetings inside the app.</p>",
         },
         {
           heading: "Fasting Stages and Education",
           content:
-            "<p>The stage timeline and educational content are computed and displayed entirely on your device from the fast you are running. Stage timings are general educational estimates, not medical measurements, and nothing about your fasts is sent to external servers.</p>",
+            "<p>The stage timeline and educational content are computed and displayed entirely on your device from the fast you are running. Stage timings are general educational estimates, not medical measurements, and the timeline is not sent to external servers.</p>",
         },
         {
           heading: "Apple Health (HealthKit)",
@@ -1165,7 +1165,7 @@ export const apps: App[] = [
         {
           heading: "Anonymous Usage Analytics",
           content:
-            "<p>Postivo uses Mixpanel to understand how the app is used in aggregate — for example which screens are viewed, which features are used, and when a purchase happens. This data is recorded under a random anonymous identifier: Postivo has no accounts, so it can never be tied to your name, email address, or identity. It never includes your fasts' content, weight, water, glucose or ketone values, your onboarding name, or anything you type — your health data is never part of analytics. Setup answers such as your selected goal or fasting plan may be included in anonymous form to help us improve the experience. There is no advertising SDK and no data broker involved, and analytics data is not used to track you across other apps or websites.</p>",
+            "<p>The fasting history saved in the app, your weight, water, glucose or ketone values, your meal times, your onboarding name, and anything you type are never part of analytics. What Postivo does send, through Mixpanel, is how the app is used: how often and for how long it is opened, which screens and features are used, that a fast was started or ended, the kind of milestone shown when a fast ends (such as goal reached), the steps and result of a purchase or restore, whether you have a trial or Pro, and whether you allowed notifications. Each event carries the time it happened, your App Store country, an approximate area such as your city that Mixpanel works out from your internet connection, the app language and version, and your device model and iOS version. Setup choices such as your goal, your fasting plan, and whether you set a target weight (never the weight itself) may be included in anonymous form to help us improve the experience. This data is recorded under a random anonymous identifier: Postivo has no accounts, so it is not tied to your name, email address, or Apple ID. There is no advertising SDK and no data broker involved, and analytics data is not used to track you across other apps or websites.</p>",
         },
         {
           heading: "Subscriptions & Payments",
@@ -1180,7 +1180,7 @@ export const apps: App[] = [
         {
           heading: "Data Sharing",
           content:
-            "<p>We do not sell, rent, or share your personal data with anyone — your fasting history, health entries, and personal details never reach us in the first place. Anonymous usage statistics are processed by Mixpanel on our behalf and are not sold or shared for advertising. When you export a backup or sync to Apple Health, the data goes only to the destination you chose on your own device or account.</p>",
+            "<p>We do not sell, rent, or share your personal data with anyone. The fasting history, health entries, and personal details saved in the app are never sent to us. Anonymous usage statistics are processed by Mixpanel on our behalf and are not sold or shared for advertising. When you export a backup or sync to Apple Health, the data goes only to the destination you chose on your own device or account.</p>",
         },
         {
           heading: "Tracking",
