@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import playfairLatin from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
+import dmSansLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { defaultLocale, locales, localizedAlternates, localizedPath, type Locale, ui } from '../i18n';
@@ -91,14 +93,14 @@ const xDefaultUrl = new URL(alternatePaths[defaultLocale], siteUrl).toString();
     <!-- Font preloads -->
     <link
       rel="preload"
-      href="https://fonts.gstatic.com/s/playfairdisplay/v37/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKd3vXDXbtXK-F2qC0s.woff2"
+      href={playfairLatin}
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="https://fonts.gstatic.com/s/dmsans/v15/rP2tp2ywxg089UriI5-g4vlH9VoD8CmsAOKuiG-ovKSu.woff2"
+      href={dmSansLatin}
       as="font"
       type="font/woff2"
       crossorigin
