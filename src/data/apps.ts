@@ -16,6 +16,14 @@ export interface PrivacySection {
   content: string;
 }
 
+export interface Blog {
+  url: string;
+  heading: string;
+  intro: string;
+  linkLabel: string;
+  articles: Array<{ title: string; url: string }>;
+}
+
 export interface App {
   slug: string;
   name: string;
@@ -30,6 +38,8 @@ export interface App {
   status: "live" | "coming-soon";
   order: number;
   faqs?: Faq[];
+  // Articles are in English, so the guides block shows on the English page only.
+  blog?: Blog;
   privacy?: {
     lastUpdated: string;
     intro: string;
@@ -294,6 +304,22 @@ export const apps: App[] = [
           "In the app on your iPhone, with no account and no sync between devices. With Premium you can export your nights as CSV or JSON, and you can restore them from a Sopora JSON backup file, so your record can come with you.",
       },
     ],
+    blog: {
+      url: "https://soporaapp.blogspot.com/",
+      heading: "Sleep diary guides",
+      intro: "Clear answers on keeping a sleep diary and reading your own nights, with a filled-in example to start from.",
+      linkLabel: "See all sleep diary guides",
+      articles: [
+        { title: "Sleep Diary: How to Keep One (With a Filled-In Example)", url: "https://soporaapp.blogspot.com/2026/12/sleep-diary-how-to-keep-one-with-filled.html" },
+        { title: "Sleep Diary Template: A Simple One to Copy Tonight", url: "https://soporaapp.blogspot.com/2026/12/sleep-diary-template-simple-one-to-copy.html" },
+        { title: "Sleep Efficiency: What It Is and How to Calculate It", url: "https://soporaapp.blogspot.com/2026/12/sleep-efficiency-what-it-is-and-how-to.html" },
+        { title: "Sleep Diary for Insomnia: How Do I Log a Night I Barely Slept?", url: "https://soporaapp.blogspot.com/2026/12/sleep-diary-for-insomnia-how-do-i-log.html" },
+        { title: "Sleep Diary App: Can I Go Back and Fill In a Missed Night?", url: "https://soporaapp.blogspot.com/2026/12/sleep-diary-app-can-i-go-back-and-fill.html" },
+        { title: "Sleep Onset Latency: What Does It Mean?", url: "https://soporaapp.blogspot.com/2026/12/sleep-onset-latency-what-does-it-mean.html" },
+        { title: "Orthosomnia: What Does It Mean?", url: "https://soporaapp.blogspot.com/2026/12/orthosomnia-what-does-it-mean.html" },
+        { title: "Consensus Sleep Diary: What Is It, in Plain Words?", url: "https://soporaapp.blogspot.com/2026/12/consensus-sleep-diary-what-is-it-in.html" },
+      ],
+    },
     privacy: {
       lastUpdated: "December 2026",
       intro:
@@ -1471,6 +1497,19 @@ export const apps: App[] = [
           "Esynit places your signature into the document and flattens it into the page — it does not issue certificates, and it is not a qualified or certified electronic signature service. Whether any signed document is accepted depends on the law where you are and on the parties involved, so check what your document requires before you rely on it.",
       },
     ],
+    blog: {
+      url: "https://esynit.blogspot.com/",
+      heading: "PDF signing guides",
+      intro: "Get your PDF filled in, signed and sent back from your iPhone, with clear steps and no printer.",
+      linkLabel: "See all PDF signing guides",
+      articles: [
+        { title: "How to Sign a PDF on iPhone (Without Printing It)", url: "https://esynit.blogspot.com/2026/12/how-to-sign-pdf-on-iphone-without.html" },
+        { title: "How to Fill Out a PDF on iPhone (Even When It Is Not Fillable)", url: "https://esynit.blogspot.com/2026/12/how-to-fill-out-pdf-on-iphone-even-when.html" },
+        { title: "What Does Flattening a PDF Mean? (And When You Need It)", url: "https://esynit.blogspot.com/2026/12/what-does-flattening-pdf-mean-and-when.html" },
+        { title: "How to Scan a Signature on iPhone and Put It on a PDF", url: "https://esynit.blogspot.com/2026/12/how-to-scan-signature-on-iphone-and-put.html" },
+        { title: "How to Sign a PDF Without an Account on iPhone", url: "https://esynit.blogspot.com/2026/12/how-to-sign-pdf-without-account-on.html" },
+      ],
+    },
     privacy: {
       lastUpdated: "August 2026",
       intro:
