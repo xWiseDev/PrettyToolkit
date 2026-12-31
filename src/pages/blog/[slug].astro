@@ -1,0 +1,443 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppStoreBadge from '../../components/AppStoreBadge.astro';
+import { getCollection } from 'astro:content';
+import { articlePath, blogAlternates, formatDate, getArticles, getCluster } from '../../data/blog';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('blog')).map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }))) satisfies GetStaticPaths;
+
+const { article } = Astro.props;
+const { title, description, hero, faq, published, updated, closingCard } = article.data;
+const cluster = getCluster(article.data.app);
+const more = (await getArticles(cluster.slug)).filter((other) => other.id !== article.id);
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://prettytoolkit.com';
+const pagePath = articlePath(article);
+const pageUrl = siteUrl + pagePath;
+const showUpdated = formatDate(updated) !== formatDate(published);
+const organization = { "@type": "Organization", "name": "Pretty Toolkit", "url": siteUrl };
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "image": siteUrl + hero.src,
+  "datePublished": published.toISOString(),
+  "dateModified": updated.toISOString(),
+  "inLanguage": "en",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": pageUrl },
+  "author": organization,
+  "publisher": { ...organization, "logo": { "@type": "ImageObject", "url": `${siteUrl}/favicon.png` } },
+  "isPartOf": { "@type": "Blog", "name": "Pretty Toolkit Blog", "url": `${siteUrl}/blog/` },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${siteUrl}/blog/` },
+    { "@type": "ListItem", "position": 3, "name": title, "item": pageUrl },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": pageUrl,
+  "inLanguage": "en",
+  "mainEntity": faq.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={hero.src}
+  ogType="article"
+  canonicalUrl={pageUrl}
+  canonicalPath={pagePath}
+  alternatePaths={blogAlternates(pagePath, cluster.page)}
+  hreflangLocales={['en']}
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={published.toISOString()} />
+    <meta property="article:modified_time" content={updated.toISOString()} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    {faq.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  </Fragment>
+
+  <article class="article">
+    <header class="article-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+      <h1>{title}</h1>
+      <p class="article-meta">
+        <span>Published <time datetime={published.toISOString()}>{formatDate(published)}</time></span>
+        {showUpdated && <span>Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+      </p>
+      {cluster.page && (
+        <a class="article-app" href={cluster.page}>
+          <img src={cluster.icon} alt="" width="36" height="36" />
+          <span>See the {cluster.name} app</span>
+        </a>
+      )}
+    </header>
+
+    <div class="article-body" set:html={article.body} />
+
+    {closingCard && (
+      <aside class="end-card" aria-label={`${cluster.name} app`}>
+        <img src={cluster.icon} alt={`${cluster.name} app icon`} width="88" height="88" loading="lazy" />
+        <p class="end-card-name">{cluster.name}</p>
+        <p class="end-card-tagline">{cluster.tagline}</p>
+        <AppStoreBadge href={cluster.storeUrl} label={`Download ${cluster.name} on the App Store`} />
+        {cluster.page && <a class="end-card-link" href={cluster.page}>See the {cluster.name} app</a>}
+      </aside>
+    )}
+
+    <nav class="more-guides" aria-labelledby="more-guides-title">
+      <h2 id="more-guides-title">More guides for {cluster.name}</h2>
+      <ul>
+        {more.map((other) => <li><a href={articlePath(other)}>{other.data.title}</a></li>)}
+      </ul>
+      <a class="end-card-link" href="/blog/">See all guides</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 48px 24px 120px;
+  }
+  .breadcrumb ol {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 40px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+  .breadcrumb li {
+    flex-shrink: 0;
+  }
+  .breadcrumb li + li::before {
+    content: '/';
+    margin-right: 8px;
+  }
+  .breadcrumb li:last-child {
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb a {
+    color: inherit;
+  }
+  .breadcrumb a:hover {
+    color: var(--text-primary);
+  }
+  .article-header h1 {
+    font-size: clamp(2rem, 5.5vw, 3.25rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    text-wrap: balance;
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+  }
+  .article-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-accent);
+    text-underline-offset: 4px;
+  }
+  .article-app img {
+    border-radius: 9px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* The body is stored HTML, so its elements are styled from here. */
+  .article-body {
+    margin-top: 40px;
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+  .article-body :global(h2) {
+    font-size: clamp(1.5rem, 3.6vw, 2rem);
+    margin: 60px 0 16px;
+  }
+  .article-body :global(p) {
+    margin: 0 0 20px;
+  }
+  .article-body :global(ul),
+  .article-body :global(ol) {
+    margin: 0 0 24px;
+    padding-left: 1.4em;
+  }
+  .article-body :global(ul) { list-style: disc; }
+  .article-body :global(ol) { list-style: decimal; }
+  .article-body :global(li) {
+    margin-bottom: 10px;
+    padding-left: 4px;
+  }
+  .article-body :global(li::marker) {
+    color: var(--text-accent);
+  }
+  .article-body :global(a:not(.badge)) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+  .article-body :global(.short-answer) {
+    padding: 26px 28px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--dusty-rose) 12%, transparent);
+  }
+  .article-body :global(.short-answer h2) {
+    margin: 0 0 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .article-body :global(.short-answer p) {
+    margin: 0;
+  }
+  .article-body :global(figure) {
+    margin: 36px 0;
+  }
+  .article-body :global(figure img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .article-body :global(figcaption) {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  .article-body :global(.app-card) {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 36px 0;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-md);
+  }
+  .article-body :global(.app-card .icon) {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+  }
+  .article-body :global(.app-card .txt) {
+    flex: 1;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+  .article-body :global(.app-card strong) {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1.0625rem;
+    color: var(--text-primary);
+  }
+  .article-body :global(.app-card .badge) {
+    flex-shrink: 0;
+  }
+  .article-body :global(.app-card .badge img) {
+    display: block;
+    width: 132px;
+    height: auto;
+  }
+  .article-body :global(.table-scroll) {
+    margin: 0 0 28px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 20px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+  }
+  .article-body :global(table) {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .article-body :global(.table-narrow) {
+    min-width: 300px;
+  }
+  .article-body :global(caption) {
+    padding: 18px 10px 8px;
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .article-body :global(th),
+  .article-body :global(td) {
+    padding: 11px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .article-body :global(th) {
+    font-weight: 600;
+  }
+  .article-body :global(thead th) {
+    vertical-align: bottom;
+    background: color-mix(in srgb, var(--dusty-rose) 16%, transparent);
+  }
+  .article-body :global(tbody tr:nth-child(even)) {
+    background: color-mix(in srgb, var(--dusty-rose) 7%, transparent);
+  }
+  /* Blank sheets to copy or print: every box needs an edge and room to write. */
+  .article-body :global(.sheet th),
+  .article-body :global(.sheet td) {
+    height: 44px;
+    padding: 9px 10px;
+    border: 1px solid color-mix(in srgb, var(--charcoal) 14%, transparent);
+  }
+  .article-body :global(.sheet-tall tbody th),
+  .article-body :global(.sheet-tall tbody td) {
+    height: 72px;
+  }
+  .article-body :global(.copy-block) {
+    margin: 0 0 24px;
+    padding: 22px 26px;
+    border-radius: 20px;
+    background: var(--section-warm);
+    box-shadow: var(--shadow-sm);
+    font-size: 1rem;
+  }
+  .article-body :global(.note) {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+  }
+  .article-body :global(.faq-item) {
+    margin-bottom: 16px;
+    padding: 22px 26px;
+    border-radius: 18px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+  }
+  .article-body :global(.faq-item h3) {
+    margin-bottom: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .article-body :global(.faq-item p) {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  .end-card {
+    margin-top: 72px;
+    padding: 48px 28px;
+    border-radius: 20px;
+    background: var(--section-warm);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+  }
+  .end-card > img {
+    display: block;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .end-card-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .end-card-tagline {
+    margin: 6px 0 22px;
+    color: var(--text-secondary);
+  }
+  .end-card-link {
+    display: table;
+    margin: 18px auto 0;
+    padding: 6px 0;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-accent);
+    text-underline-offset: 4px;
+  }
+  .more-guides {
+    margin-top: 72px;
+  }
+  .more-guides h2 {
+    font-size: clamp(1.5rem, 3.6vw, 2rem);
+    margin-bottom: 20px;
+  }
+  .more-guides ul {
+    margin: 0;
+    padding: 16px 28px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--dusty-rose) 9%, transparent);
+    list-style: none;
+  }
+  .more-guides li a {
+    display: block;
+    padding: 12px 0;
+    line-height: 1.5;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-accent);
+    text-underline-offset: 4px;
+  }
+  .more-guides .end-card-link {
+    margin-left: 0;
+  }
+  @media (max-width: 640px) {
+    .article { padding: 28px 20px 80px; }
+    .breadcrumb ol { margin-bottom: 28px; }
+    .article-body { margin-top: 32px; font-size: 1.0625rem; }
+    .article-body :global(h2) { margin-top: 48px; }
+    .article-body :global(.app-card) { flex-wrap: wrap; }
+    .article-body :global(.app-card .txt) { flex-basis: calc(100% - 92px); }
+    .article-body :global(.app-card .badge) { margin-left: 92px; }
+  }
+</style>

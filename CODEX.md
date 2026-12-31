@@ -60,7 +60,15 @@ The homepage is partly hardcoded in `src/pages/index.astro`: decide manually whe
 /support           Support and FAQ
 ```
 
-The blog is external at `blog.prettytoolkit.com`.
+## Blog
+
+`/blog/` (index, grouped by app) and `/blog/<slug>/` (one page per article), English only: hreflang is `en` + `x-default`, and the language picker leads to the translated app page or home page.
+
+- **Articles:** `src/content/blog/<app>/<slug>.md` (collection in `src/content.config.ts`). Front matter = title, description, slug, app, published, updated, hero, faq, and `closingCard: false` to hide the app card under the article. The part below it is HTML and is printed as it is, not run through Markdown.
+- **FAQ:** the `faq` front matter feeds the structured data and has to match the visible questions in the body.
+- **Images:** `public/blog/<slug>/`, WebP + PNG.
+- **Groups:** `src/data/blog.ts`. The guides block on an app page lists that app's articles by itself (`guides` in `apps.ts` holds only its heading and intro).
+- **Links in a body:** only our own app and site. Other websites go in the Sources list at the bottom.
 
 ## Key Files
 

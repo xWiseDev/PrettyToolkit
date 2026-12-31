@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { articlePath, blogAlternates, clusters, formatDate, getArticles } from '../../data/blog';
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://prettytoolkit.com';
+const pageUrl = `${siteUrl}/blog/`;
+const title = 'Blog: Sleep, Food Diary and PDF Guides | Pretty Toolkit';
+const description = 'Clear answers on keeping a sleep diary, keeping a food diary, and signing a PDF on your iPhone, with filled-in examples and simple steps.';
+
+const groups = await Promise.all(
+  clusters.map(async (cluster) => ({ cluster, articles: await getArticles(cluster.slug) }))
+);
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Pretty Toolkit Blog",
+  "description": description,
+  "url": pageUrl,
+  "inLanguage": "en",
+  "publisher": { "@type": "Organization", "name": "Pretty Toolkit", "url": siteUrl },
+  "blogPost": groups.flatMap(({ articles }) => articles).map((article) => ({
+    "@type": "BlogPosting",
+    "headline": article.data.title,
+    "url": siteUrl + articlePath(article),
+    "datePublished": article.data.published.toISOString(),
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": pageUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl={pageUrl}
+  canonicalPath="/blog/"
+  alternatePaths={blogAlternates('/blog/')}
+  hreflangLocales={['en']}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <header class="blog-header">
+    <h1>Guides for your nights, meals and paperwork</h1>
+    <p>One question at a time, answered clearly, so you can get on with your day.</p>
+    <nav class="blog-jump" aria-label="Guides by app">
+      {groups.map(({ cluster }) => <a href={`#${cluster.slug}`}>{cluster.heading}</a>)}
+    </nav>
+  </header>
+
+  {groups.map(({ cluster, articles }) => (
+    <section class="blog-group" id={cluster.slug}>
+      <div class="blog-group-inner">
+        <div class="blog-group-head">
+          <img src={cluster.icon} alt="" width="64" height="64" loading="lazy" />
+          <div>
+            <h2>{cluster.heading}</h2>
+            <p>{cluster.intro}</p>
+            {cluster.page && <a href={cluster.page}>See the {cluster.name} app</a>}
+          </div>
+        </div>
+        <ul class="blog-grid">
+          {articles.map((article) => (
+            <li>
+              <a class="blog-card" href={articlePath(article)}>
+                <picture>
+                  <source srcset={article.data.hero.src.replace(/png$/, 'webp')} type="image/webp" />
+                  <img src={article.data.hero.src} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+                </picture>
+                <span class="blog-card-text">
+                  <time datetime={article.data.published.toISOString()}>{formatDate(article.data.published)}</time>
+                  <h3>{article.data.title}</h3>
+                  <span class="blog-card-description">{article.data.description}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .blog-header {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 104px 24px 88px;
+    text-align: center;
+  }
+  .blog-header h1 {
+    font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+    margin-bottom: 18px;
+  }
+  .blog-header p {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+  .blog-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .blog-jump a {
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--dusty-rose) 14%, transparent);
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background var(--duration-fast) var(--ease-standard);
+  }
+  .blog-jump a:hover {
+    background: color-mix(in srgb, var(--dusty-rose) 28%, transparent);
+  }
+  .blog-group {
+    padding: 120px 24px;
+    scroll-margin-top: 60px;
+  }
+  .blog-group:nth-of-type(odd) {
+    background: var(--section-warm);
+  }
+  .blog-group-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .blog-group-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  .blog-group-head img {
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+  }
+  .blog-group-head h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 8px;
+  }
+  .blog-group-head p {
+    max-width: 620px;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .blog-group-head a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-accent);
+    text-underline-offset: 4px;
+  }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .blog-grid li {
+    display: flex;
+  }
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-md);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: transform var(--duration-normal) var(--ease-standard),
+                box-shadow var(--duration-normal) var(--ease-standard);
+  }
+  .blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .blog-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .blog-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px 28px;
+  }
+  .blog-card time {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+  .blog-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .blog-card-description {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+  @media (max-width: 960px) {
+    .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .blog-header { padding: 72px 24px 64px; }
+    .blog-group { padding: 80px 24px; }
+    .blog-grid { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blog-card,
+    .blog-jump a { transition: none !important; }
+    .blog-card:hover { transform: none; }
+  }
+</style>

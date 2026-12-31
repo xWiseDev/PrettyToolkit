@@ -58,7 +58,15 @@ Currently Sincefy, Luxira, and Sopora are in the `apps` array with `status: "liv
 /support           → Support/contact page with FAQ
 ```
 
-Blog is external (blog.prettytoolkit.com on Blogger) — only linked, not part of this codebase.
+### Blog
+
+`/blog/` (index, grouped by app) and `/blog/<slug>/` (one page per article), English only: hreflang is `en` + `x-default`, and the language picker leads to the translated app page or home page.
+
+- **Articles:** `src/content/blog/<app>/<slug>.md` (collection in `src/content.config.ts`). Front matter = title, description, slug, app, published, updated, hero, faq, and `closingCard: false` to hide the app card under the article. The part below it is HTML and is printed as it is, not run through Markdown.
+- **FAQ:** the `faq` front matter feeds the structured data and has to match the visible questions in the body.
+- **Images:** `public/blog/<slug>/`, WebP + PNG.
+- **Groups:** `src/data/blog.ts`. The guides block on an app page lists that app's articles by itself (`guides` in `apps.ts` holds only its heading and intro).
+- **Links in a body:** only our own app and site. Other websites go in the Sources list at the bottom.
 
 ### Key Files
 
@@ -173,7 +181,6 @@ These are non-negotiable brand constraints — do not deviate:
 
 ## What NOT to Build
 
-- No blog (external on Blogger)
 - No user accounts/login
 - No heavy JS frameworks
 - No analytics dashboards (just a Plausible/GA snippet)

@@ -4,8 +4,8 @@
 
 ## Apps
 
-- [Sopora](https://prettytoolkit.com/sopora/): A manual sleep diary for iPhone: you enter bed time, wake time, how rested you felt, night wakings and what shaped the day before, and see trends built from your own entries. No microphone, no watch, no account, and no automatic sleep tracking. [App Store](https://apps.apple.com/us/app/sleep-diary-journal-sopora/id6778006318) [Sleep diary guides](https://soporaapp.blogspot.com/)
-- [Esynit](https://prettytoolkit.com/esynit/): A PDF signing and form-filling app for iPhone: you draw, type or photograph your signature, add dates, names and check marks, and share the finished PDF. It works offline with no account and no upload, and does not issue certified or qualified electronic signatures. [App Store](https://apps.apple.com/us/app/esign-pdf-fill-sign-esynit/id6798789130) [PDF signing guides](https://esynit.blogspot.com/)
+- [Sopora](https://prettytoolkit.com/sopora/): A manual sleep diary for iPhone: you enter bed time, wake time, how rested you felt, night wakings and what shaped the day before, and see trends built from your own entries. No microphone, no watch, no account, and no automatic sleep tracking. [App Store](https://apps.apple.com/us/app/sleep-diary-journal-sopora/id6778006318) [Sleep diary guides](https://prettytoolkit.com/blog/#sopora)
+- [Esynit](https://prettytoolkit.com/esynit/): A PDF signing and form-filling app for iPhone: you draw, type or photograph your signature, add dates, names and check marks, and share the finished PDF. It works offline with no account and no upload, and does not issue certified or qualified electronic signatures. [App Store](https://apps.apple.com/us/app/esign-pdf-fill-sign-esynit/id6798789130) [PDF signing guides](https://prettytoolkit.com/blog/#esynit)
 - [Sincefy](https://prettytoolkit.com/sincefy/): A countdown widget app for iPhone. It counts down to birthdays, weddings, trips and other dates on the Home Screen and Lock Screen, then counts the days since. [App Store](https://apps.apple.com/app/sincefy/id6767852202)
 - [Luxira](https://prettytoolkit.com/luxira/): A QR code and barcode scanner for iPhone. It scans with the camera or from a photo, keeps a searchable history and creates styled QR codes. [App Store](https://apps.apple.com/app/luxira/id6760436352)
 - [logfd](https://prettytoolkit.com/logfd/): A food and intake diary for iPhone: you note food, drinks, supplements, medication or exercise in your own words, and the time is added for you. No calorie counting, with PDF and CSV export. [App Store](https://apps.apple.com/us/app/food-diary-journal-logfd/id6782378233)
@@ -21,6 +21,7 @@
 
 ## More
 
+- [Blog](https://prettytoolkit.com/blog/): Guides on keeping a sleep diary, keeping a food diary, and signing and filling in PDFs on iPhone
 - [About](https://prettytoolkit.com/about/)
 - [Support](https://prettytoolkit.com/support/)
 - [Privacy policy](https://prettytoolkit.com/privacy/)

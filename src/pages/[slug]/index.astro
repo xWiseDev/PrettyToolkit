@@ -6,6 +6,7 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
 import PlaceholderCard from '../../components/PlaceholderCard.astro';
 import { apps, type Category } from '../../data/apps';
 import { appFacts } from '../../data/facts';
+import { articlePath, getArticles } from '../../data/blog';
 import {
   categoryLabels,
   defaultLocale,
@@ -57,7 +58,8 @@ const placeholderCount = Math.max(0, 3 - crossPromoApps.length);
 // Fact sheets exist in English only.
 const facts = locale === 'en' ? appFacts.find((item) => item.slug === localizedApp.slug) : undefined;
 // The guides are in English only.
-const blog = locale === 'en' ? localizedApp.blog : undefined;
+const guides = locale === 'en' ? localizedApp.guides : undefined;
+const guideArticles = guides ? (await getArticles(localizedApp.slug)).reverse() : [];
 const heroScreenshots = localizedApp.screenshots.slice(0, 2);
 const schemaCategories: Record<Category, string> = {
   scanning: "UtilitiesApplication",
@@ -90,7 +92,7 @@ const softwareApplicationSchema = {
   ...(localizedApp.status === "live" && localizedApp.appStoreUrl ? {
     "downloadUrl": localizedApp.appStoreUrl,
     "installUrl": localizedApp.appStoreUrl,
-    "sameAs": [localizedApp.appStoreUrl, ...(localizedApp.blog ? [localizedApp.blog.url] : [])],
+    "sameAs": [localizedApp.appStoreUrl],
   } : {}),
 };
 
@@ -263,16 +265,16 @@ const webPageSchema = {
           <FaqAccordion faqs={localizedApp.faqs} />
         </div>
       </div>
-      {blog && (
+      {guides && (
         <div class="guides-inner reveal section-choreography">
-          <h2 class="guides-heading choreo-headline">{blog.heading}</h2>
-          <p class="capabilities-intro guides-intro choreo-subtitle">{blog.intro}</p>
+          <h2 class="guides-heading choreo-headline">{guides.heading}</h2>
+          <p class="capabilities-intro guides-intro choreo-subtitle">{guides.intro}</p>
           <ul class="guides-list choreo-content">
-            {blog.articles.map((article) => (
-              <li><a href={article.url}>{article.title}</a></li>
+            {guideArticles.map((article) => (
+              <li><a href={articlePath(article)}>{article.data.title}</a></li>
             ))}
           </ul>
-          <p class="facts-link choreo-meta"><a href={blog.url}>{blog.linkLabel}</a></p>
+          <p class="facts-link choreo-meta"><a href={`/blog/#${localizedApp.slug}`}>{guides.linkLabel}</a></p>
         </div>
       )}
     </section>
